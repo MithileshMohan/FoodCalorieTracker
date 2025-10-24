@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- CRITICAL: Setting parent to Theme.MaterialComponents.Light.NoActionBar explicitly
+         ensures the app will always use the light theme, regardless of system settings. -->
+    <style name="Theme.FoodCalorieTracker" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Primary brand color (Green) -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+
+        <!-- Secondary color (Used for accents) -->
+        <item name="colorSecondary">@color/green_500</item>
+        <item name="colorSecondaryVariant">@color/green_700</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Status bar color -->
+        <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
+
+        <!-- Background colors -->
+        <item name="android:colorBackground">@color/colorBackground</item>
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="colorOnBackground">@color/colorOnBackground</item>
+        <item name="colorOnSurface">@color/colorOnBackground</item>
+    </style>
+
+    <style name="Theme.FoodCalorieTracker.Login" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Custom theme for the login screen -->
+        <item name="colorPrimary">@color/green_700</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@color/green_700</item>
+    </style>
+</resources>

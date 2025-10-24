@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This reusable layout displays a single statistic (Value and Label) -->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="0dp"
+    android:clickable="false"
+    android:focusable="false"
+    android:layout_margin="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingVertical="16dp"
+        android:paddingHorizontal="8dp">
+
+        <!-- Stat Value (e.g., 45, 1850) -->
+        <!-- ID: stat_value -->
+        <TextView
+            android:id="@+id/stat_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#388E3C"
+            tools:text="1850"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_marginBottom="2dp"/>
+
+        <!-- Stat Label (e.g., Total Meals, Avg. Calories) -->
+        <!-- ID: stat_label -->
+        <TextView
+            android:id="@+id/stat_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="#757575"
+            android:textAlignment="center"
+            tools:text="Avg. Calories"/>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">FoodCalorieTracker</string>
+    <string name="text_error">An error occurred while processing your request. Please try again.</string>
+</resources>
