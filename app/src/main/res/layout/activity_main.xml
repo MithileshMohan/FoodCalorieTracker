@@ -123,11 +123,10 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="Add Meal"
+            android:text="Upload"
             android:textSize="12sp"
-            android:drawableTop="@android:drawable/ic_menu_camera"
+            android:drawableTop="@android:drawable/ic_menu_gallery"
             style="@style/Widget.AppCompat.Button.Borderless"
             android:textColor="#3F51B5"/>
     </LinearLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>
