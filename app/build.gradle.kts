@@ -1,3 +1,13 @@
+// 1. ADD THIS BLOCK to read local.properties
+import java.util.Properties
+import java.io.FileInputStream
+
+val properties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    properties.load(FileInputStream(localPropertiesFile))
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -16,6 +26,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // 2. ADD THIS LINE to create the buildConfig variable
+        buildConfigField("String", "OPENAI_API_KEY", properties.getProperty("OPENAI_API_KEY", "\"\""))
     }
 
     buildTypes {
@@ -37,6 +50,9 @@ android {
     buildFeatures {
         compose = true
         viewBinding=true
+
+        // 3. ADD THIS LINE to enable BuildConfig
+        buildConfig = true
     }
 
     // FIX: Explicitly specify the Compose Compiler Extension version.

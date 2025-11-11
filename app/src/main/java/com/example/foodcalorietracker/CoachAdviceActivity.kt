@@ -1,6 +1,7 @@
 package com.example.foodcalorietracker
 
 import android.content.Context
+import com.example.foodcalorietracker.BuildConfig
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
@@ -28,7 +29,7 @@ class CoachAdviceActivity : AppCompatActivity() {
     private lateinit var contentTextView: TextView
 
     // API Setup (Copied from MainActivity, ensure your key placeholder is updated)
-    private val API_KEY = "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"
+    private val API_KEY = BuildConfig.OPENAI_API_KEY
     private val OK_HTTP_CLIENT = OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS) // Set increased timeout for network call
         .readTimeout(30, TimeUnit.SECONDS)
