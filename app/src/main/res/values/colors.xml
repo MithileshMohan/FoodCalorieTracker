@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#FF6200EE</color>       <color name="colorPrimaryVariant">#FF3700B3</color> <color name="colorOnPrimary">#FFFFFFFF</color>      <color name="green_500">#4CAF50</color>            <color name="green_700">#388E3C</color>            <color name="colorBackground">#FFFFFFFF</color>     <color name="colorSurface">#FFFFFFFF</color>        <color name="colorOnBackground">#FF000000</color>   <color name="dark_green">#388E3C</color>
+    <color name="colorPrimary">#FF6200EE</color>
+    <color name="colorPrimaryVariant">#FF3700B3</color>
+    <color name="colorOnPrimary">#FFFFFFFF</color>
+    <color name="green_500">#4CAF50</color>
+    <color name="green_700">#388E3C</color>
+    <color name="colorBackground">#FFFFFFFF</color>
+    <color name="colorSurface">#FFFFFFFF</color>
+    <color name="colorOnBackground">#FF000000</color>
+    <color name="dark_green">#388E3C</color>
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -18,4 +26,8 @@
     <color name="header_blue">#3F51B5</color>
     <color name="light_grey_background">#F0F4F8</color>
     <color name="white_background">#F5F5F5</color>
+
+    <!-- NEW: Status Colors for Macro UI -->
+    <color name="color_red_status">#D32F2F</color>
+    <color name="color_warning_status">#EF6C00</color>
 </resources>

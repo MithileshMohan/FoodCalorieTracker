@@ -8,7 +8,6 @@
     android:background="#F8F8F8"
     tools:context=".HistoryActivity">
 
-    <!-- Header and Title -->
     <TextView
         android:id="@+id/history_title"
         android:layout_width="0dp"
@@ -24,7 +23,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Placeholder for Date Picker/Filter (Modern Chip Group) -->
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chip_group_filters"
         android:layout_width="0dp"
@@ -38,26 +36,27 @@
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_today"
-            style="@style/Widget.Material3.Chip.Filter"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Today"
-            android:checked="true"/>
+            android:checked="true"
+            android:text="Today" />
+
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_week"
-            style="@style/Widget.Material3.Chip.Filter"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Last 7 Days"/>
+            android:text="Last 7 Days" />
+
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_month"
-            style="@style/Widget.Material3.Chip.Filter"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Last 30 Days"/>
+            android:text="Last 30 Days" />
     </com.google.android.material.chip.ChipGroup>
 
-    <!-- Placeholder for Meal History List (RecyclerView would go here) -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -71,12 +70,36 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-        <TextView
+
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Meal History List Placeholder\n\n- Lunch (650 Cal) - Oct 28\n- Breakfast (400 Cal) - Oct 28\n- Dinner (800 Cal) - Oct 27"
-            android:textSize="16sp"
-            android:textColor="?android:attr/textColorSecondary"/>
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_meal_history"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:listitem="@layout/item_meal_log"/>
+
+            <TextView
+                android:id="@+id/text_raw_history_output"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="32dp"
+                android:text="You haven't logged any meals yet."
+                android:textSize="16sp"
+                android:textColor="?android:attr/textColorSecondary"
+                android:visibility="gone"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

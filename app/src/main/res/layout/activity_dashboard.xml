@@ -63,6 +63,92 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Daily Macro Breakdown Section -->
+    <LinearLayout
+        android:id="@+id/layout_daily_macros"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/card_daily_calories"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Protein Stat -->
+        <include layout="@layout/stat_item_view"
+            android:id="@+id/macro_protein"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"/>
+
+        <!-- Carb Stat -->
+        <include layout="@layout/stat_item_view"
+            android:id="@+id/macro_carb"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"/>
+
+        <!-- Fat Stat -->
+        <include layout="@layout/stat_item_view"
+            android:id="@+id/macro_fat"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"/>
+
+    </LinearLayout>
+    <!-- END MACRO SECTION -->
+
+    <!-- Coach Advice Button Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_coach_advice"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="16dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="@color/light_background_green"
+        app:layout_constraintTop_toBottomOf="@id/layout_daily_macros"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="12dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/information_icon"
+                android:tint="@color/dark_teal"
+                android:contentDescription="Advice Icon"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="12dp"
+                android:text="Get Personalized Nutrition Coach Advice"
+                android:textSize="16sp"
+                android:textColor="@color/dark_teal"/>
+
+            <ImageButton
+                android:id="@+id/button_get_advice"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/back_arrow_icon"
+                android:rotation="180"
+                android:background="@drawable/circle_background"
+                android:tint="@color/dark_teal"
+                android:contentDescription="Go"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+
     <!-- Recent Meals Section -->
     <TextView
         android:id="@+id/recent_meals_title"
@@ -74,11 +160,11 @@
         android:textColor="?attr/colorOnSurface"
         android:paddingHorizontal="24dp"
         android:layout_marginTop="24dp"
-        app:layout_constraintTop_toBottomOf="@id/card_daily_calories"
+        app:layout_constraintTop_toBottomOf="@id/card_coach_advice"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Placeholder for Recent Meals List (RecyclerView would go here) -->
+    <!-- Placeholder for Recent Meals List -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="0dp"
         android:layout_height="wrap_content"

@@ -66,5 +66,10 @@
             android:name=".ResultActivity"
             android:exported="false" />
 
+        <!-- NEW: Coach Advice Activity -->
+        <activity
+            android:name=".CoachAdviceActivity"
+            android:exported="false" />
+
     </application>
 </manifest>

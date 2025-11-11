@@ -15,6 +15,12 @@ class ProfileActivity : AppCompatActivity() {
     // Define the SharedPreferences file name
     private val USER_PREFS_FILE = "USER_PROFILE_PREFS"
 
+    // NEW: Keys for goal storage
+    private val KEY_CALORIE_GOAL = "calorie_goal"
+    private val KEY_PROTEIN_GOAL = "protein_goal"
+    private val KEY_CARB_GOAL = "carb_goal"
+    private val KEY_FAT_GOAL = "fat_goal"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityProfileBinding.inflate(layoutInflater)
@@ -35,7 +41,7 @@ class ProfileActivity : AppCompatActivity() {
     }
 
     /**
-     * Gathers data from the goal input fields and saves them (placeholder for now).
+     * Gathers data from the goal input fields and saves them persistently to SharedPreferences.
      */
     private fun updateGoals() {
         // Use toIntOrNull() for safe conversion
@@ -45,8 +51,19 @@ class ProfileActivity : AppCompatActivity() {
         val fatGoal = binding.editFatGoal.text.toString().toIntOrNull()
 
         if (calorieGoal != null && proteinGoal != null && carbGoal != null && fatGoal != null) {
-            // TODO: In a real app, save these goals to SharedPreferences or a database here
-            Log.d("ProfileActivity", "Goals updated: Calorie=$calorieGoal, Protein=$proteinGoal, Carb=$carbGoal, Fat=$fatGoal")
+
+            val sharedPref: SharedPreferences = getSharedPreferences(USER_PREFS_FILE, Context.MODE_PRIVATE)
+
+            // CRITICAL: Save all four goals
+            with(sharedPref.edit()) {
+                putInt(KEY_CALORIE_GOAL, calorieGoal)
+                putInt(KEY_PROTEIN_GOAL, proteinGoal)
+                putInt(KEY_CARB_GOAL, carbGoal)
+                putInt(KEY_FAT_GOAL, fatGoal)
+                apply()
+            }
+
+            Log.d("ProfileActivity", "Goals updated and saved: Calorie=$calorieGoal, Protein=$proteinGoal, Carb=$carbGoal, Fat=$fatGoal")
             Toast.makeText(this, "Goals updated successfully!", Toast.LENGTH_SHORT).show()
         } else {
             Toast.makeText(this, "Please enter valid numbers for all goals.", Toast.LENGTH_LONG).show()
@@ -55,24 +72,22 @@ class ProfileActivity : AppCompatActivity() {
 
 
     /**
-     * Loads patient details from SharedPreferences and mock data for stats/goals.
+     * Loads patient details and goal data from SharedPreferences.
      */
     private fun loadProfileData() {
         val sharedPref: SharedPreferences = getSharedPreferences(USER_PREFS_FILE, Context.MODE_PRIVATE)
 
         // =========================================================
-        // 1. Load PATIENT DETAILS from SharedPreferences
+        // 1. Load PATIENT DETAILS (Existing logic remains)
         // =========================================================
         val name = sharedPref.getString("USER_NAME", "Guest User")
         val gender = sharedPref.getString("USER_GENDER", "N/A")
         val dob = sharedPref.getString("USER_DOB", "N/A")
         val contactInfo = sharedPref.getString("USER_CONTACT", "N/A")
 
-
-        // Update Header Views (using new IDs from the modified XML)
-        binding.tvHeaderName.text = name // The patient's name
-        binding.tvHeaderDetail.text = gender // The patient's gender in the sub-header
-
+        // Update Header Views
+        binding.tvHeaderName.text = name
+        binding.tvHeaderDetail.text = gender
 
         // Update Personal Details Card Views
         binding.tvDobValue.text = dob
@@ -87,8 +102,9 @@ class ProfileActivity : AppCompatActivity() {
         val daysTracked = 15
         val avgCalories = 1850
         val currentStreak = 7
-        val calorieGoalStat = 2000 // Placeholder for goal display
-
+        // NEW: Load calorie goal from saved preferences (defaulting to mock/placeholder value)
+        val defaultCalGoal = 2000
+        val calorieGoalStat = sharedPref.getInt(KEY_CALORIE_GOAL, defaultCalGoal)
 
         // Set mock values for stats
         binding.textTotalMealsValue.text = totalMeals.toString()
@@ -99,14 +115,14 @@ class ProfileActivity : AppCompatActivity() {
 
 
         // =========================================================
-        // 3. Load and Display MOCK GOAL INPUTS (Keep this logic for now)
+        // 3. Load and Display GOAL INPUTS
         // =========================================================
-        val proteinGoal = 150
-        val carbGoal = 200
-        val fatGoal = 70
+        // NEW: Load saved macro goals, falling back to mock values if not set
+        val proteinGoal = sharedPref.getInt(KEY_PROTEIN_GOAL, 150)
+        val carbGoal = sharedPref.getInt(KEY_CARB_GOAL, 200)
+        val fatGoal = sharedPref.getInt(KEY_FAT_GOAL, 70)
 
-        // Set mock values for goal inputs
-        // Note: We use the placeholder value for display unless a saved goal exists
+        // Set values for goal inputs
         binding.editCalorieGoal.setText(calorieGoalStat.toString())
         binding.editProteinGoal.setText(proteinGoal.toString())
         binding.editCarbGoal.setText(carbGoal.toString())

@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F0F0F0"
+    android:background="#F8F8F8"
     android:fillViewport="true"
     tools:context=".ResultActivity">
 
@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="24dp">
 
         <TextView
             android:id="@+id/result_page_title"
@@ -21,13 +21,10 @@
             android:layout_height="wrap_content"
             android:text="Calorie Analysis Results"
             android:textSize="28sp"
-            android:textColor="#388E3C"
+            android:textColor="@color/green_700"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="24dp"/>
-
-        <!-- Content will be added dynamically by ResultActivity.kt -->
+            android:layout_marginBottom="32dp"/>
 
     </LinearLayout>
 
